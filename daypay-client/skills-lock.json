@@ -1,0 +1,50 @@
+{
+  "skills": {
+    "building-native-ui": {
+      "commit": "06fcc81d979c015fc0e2ff55b5b733021f04ec3e",
+      "computedHash": "7552a7b3d21d5e8ba79afe9770eb1cd499eaf1cd8ab7ffae80da3554c3587715",
+      "ref": "06fcc81d979c015fc0e2ff55b5b733021f04ec3e",
+      "skillPath": "plugins/expo/skills/building-native-ui/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-deployment": {
+      "commit": "06fcc81d979c015fc0e2ff55b5b733021f04ec3e",
+      "computedHash": "6c217e892d1ded477cd3e48e1a9ecc52367d3ded1389cf3469b24d27cffb5fcf",
+      "ref": "06fcc81d979c015fc0e2ff55b5b733021f04ec3e",
+      "skillPath": "plugins/expo/skills/expo-deployment/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "expo-router": {
+      "commit": "759923e0f388dbdab41d014a47fbf87a74bf6621",
+      "computedHash": "ee023d92fdf52f8ddf50c267b72e453e592249110e9ad262ed186248bc296199",
+      "skillPath": "plugins/expo/skills/expo-router/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "native-data-fetching": {
+      "commit": "06fcc81d979c015fc0e2ff55b5b733021f04ec3e",
+      "computedHash": "bca1c3a50dcbd00117c74780238166a3817cb3dc82c11475bc89f93e65d1d711",
+      "ref": "06fcc81d979c015fc0e2ff55b5b733021f04ec3e",
+      "skillPath": "plugins/expo/skills/native-data-fetching/SKILL.md",
+      "source": "expo/skills",
+      "sourceType": "github"
+    },
+    "security-best-practices": {
+      "commit": "49f948faa9258a0c61caceaf225e179651397431",
+      "computedHash": "f3a018deca655724357a5576d36026b78f174a97094d42d3ef5f7ff08c9c1f27",
+      "skillPath": "skills/.curated/security-best-practices/SKILL.md",
+      "source": "openai/skills",
+      "sourceType": "github"
+    },
+    "web-design-guidelines": {
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
+      "skillPath": "skills/web-design-guidelines/SKILL.md",
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
