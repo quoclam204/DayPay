@@ -1,6 +1,6 @@
-# DayPay MVP — bộ tài liệu Spec Kit
+﻿# DayPay MVP — bộ tài liệu Spec Kit
 
-**Trạng thái chung:** Draft để duyệt. Nguồn sản phẩm chính là [SRS v1.2](../DayPay_SRS_v1_2.pdf); áp dụng [Constitution](../.specify/memory/constitution.md), [AGENTS](../AGENTS.md) và [lộ trình](../MVP_ANALYSIS.md). Tài liệu này chia MVP thành các lát có thể kiểm chứng; chưa triển khai mã và chưa xác nhận giả định §1.5. Các `plan.md`/`tasks.md` là kế hoạch đề xuất, cần cập nhật sau `$speckit-clarify`.
+**Trạng thái chung:** Draft để duyệt. Nguồn sản phẩm chính là [SRS v1.2](../DayPay_SRS_v1_2.pdf); áp dụng [Constitution](../.specify/memory/constitution.md), [AGENTS](../AGENTS.md) và [lộ trình](../MVP_ANALYSIS.md). Tài liệu này chia MVP thành các lát có thể kiểm chứng; chưa triển khai mã và giả định §1.5 đã được chủ dự án xác nhận cho backend. Các `plan.md`/`tasks.md` là kế hoạch đề xuất, cần cập nhật sau `$speckit-clarify`.
 
 | Lát | Nội dung | Phụ thuộc chính | SRS |
 |---|---|---|---|

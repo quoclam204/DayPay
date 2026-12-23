@@ -1,6 +1,6 @@
-# Feature Specification: Xác thực mật khẩu và phiên
+﻿# Feature Specification: Xác thực mật khẩu và phiên
 
-**Trạng thái:** Draft — chờ xác nhận SRS §1.5. **Phạm vi:** FR-01, FR-10, FR-15, FR-16, FR-25; BR-13, BR-16; NFR-03–05, NFR-08; TC01, TC18, TC23, TC27, TC31–34. Facebook được đặc tả tại [004](../004-facebook/spec.md).
+**Trạng thái:** Draft — giả định SRS §1.5 đã được xác nhận cho backend. **Phạm vi:** FR-01, FR-10, FR-15, FR-16, FR-25; BR-13, BR-16; NFR-03–05, NFR-08; TC01, TC18, TC23, TC27, TC31–34. Facebook được đặc tả tại [004](../004-facebook/spec.md).
 
 ## User Scenarios & Testing
 

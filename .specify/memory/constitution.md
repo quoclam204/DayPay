@@ -1,10 +1,10 @@
-# DayPay Constitution
+﻿# DayPay Constitution
 
 ## Nguồn yêu cầu và phạm vi
 
 - `DayPay_SRS_v1_2.pdf` là nguồn yêu cầu sản phẩm chính. Mỗi đặc tả tính năng phải dẫn chiếu FR, BR, NFR và TC liên quan, giữ đúng phạm vi MVP ở mục 1.3–1.4.
 - `AGENTS.md` ở gốc và từng thư mục là quy tắc triển khai hiện hành. Khi tài liệu mâu thuẫn, làm rõ trước khi quyết định hành vi sản phẩm.
-- Các giả định ở SRS mục 1.5 chưa được xác nhận. Ghi rõ giả định nào ảnh hưởng đến tính năng và yêu cầu xác nhận trước khi triển khai phần phụ thuộc.
+- Các giả định ở SRS mục 1.5 đã được chủ dự án xác nhận cho lần triển khai backend này. Nếu thay đổi các giả định, phải cập nhật đặc tả và kiểm thử liên quan trước khi thay đổi hành vi.
 
 ## Quyền sở hữu dữ liệu và bảo mật
 

@@ -1,6 +1,6 @@
-# Feature Specification: Đợt công, ngày công và lịch sử
+﻿# Feature Specification: Đợt công, ngày công và lịch sử
 
-**Trạng thái:** Draft — chờ xác nhận §1.5. **Nguồn:** SRS §2, §4, §6, §8, §10–12; FR-02–09, FR-11–12, FR-24; BR-01–10, BR-15; NFR-01, NFR-06; TC02–17.
+**Trạng thái:** Draft — giả định §1.5 đã được xác nhận cho backend. **Nguồn:** SRS §2, §4, §6, §8, §10–12; FR-02–09, FR-11–12, FR-24; BR-01–10, BR-15; NFR-01, NFR-06; TC02–17.
 
 ## User Scenarios & Testing
 

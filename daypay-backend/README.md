@@ -1,96 +1,51 @@
-﻿# DayPay
+# DayPay backend
 
-The project was generated using the [Clean.Architecture.Solution.Template](https://github.com/jasontaylordev/CleanArchitecture) version 11.0.0.
+ASP.NET Core Web API (.NET 10), EF Core/Npgsql and PostgreSQL. The Web startup now maps the DayPay routes from SRS v1.2: `/api/auth`, `/api/periods`, `/api/admin`. The old Todo/Weather/Identity template endpoints are not mapped. The five DayPay tables are managed by the initial EF Core migration under `src/Infrastructure/DayPay/Migrations`.
 
-## DayPay status
+## Required configuration
 
-This is the upstream starter scaffold, configured for .NET 10, Web API only, and PostgreSQL. The generated Todo, Weather Forecast, and Identity endpoints are examples; they do not implement the DayPay SRS. Before deploying, replace those examples with DayPay's period, attendance, authentication, and admin APIs, and restrict the generated open CORS policy to configured Web origins. Follow `AGENTS.md` and `../DayPay_SRS_v1_2.pdf` for project requirements.
+Supply secrets through environment variables or a secret store, never `appsettings.json` or Git:
 
-The template's AppHost requires an Aspire CLI bundle. If the CLI is not on `PATH` but the bundle exists at the default Windows location, build with:
+| Setting | Purpose |
+|---|---|
+| `ConnectionStrings__DayPayDb` | Npgsql connection string |
+| `Jwt__SigningKey` | Random secret of at least 32 UTF-8 bytes |
+| `Bootstrap__Username`, `Bootstrap__Password` | Used once when no Admin exists; password follows NFR-08 |
+| `Cors__AllowedOrigins__0` (and more indexes) | Exact HTTPS Web origins |
+| `Database__AutoMigrate` | Defaults to `false`; set `true` only for a controlled local/test startup |
+| `Security__KnownProxies__0` (and more indexes) | Trusted reverse-proxy IPs for HTTPS scheme and per-IP login limits |
+
+The app will refuse to start without a DB connection. On an empty database it also requires bootstrap Admin credentials. Remove bootstrap credentials after the first Admin has been created. A partial unique index permits only one Admin account.
+
+For a controlled migration, provide `DAYPAY_MIGRATION_CONNECTION`, restore the pinned EF Core 10 tool, then apply the migration from this directory:
 
 ```powershell
-dotnet build DayPay.slnx -p:AspireCliBundlePath="$env:USERPROFILE\.aspire\bundle"
+dotnet tool restore
+dotnet tool run dotnet-ef database update --project src/Infrastructure/Infrastructure.csproj --startup-project src/Web/Web.csproj --context DayPayDbContext --msbuildprojectextensionspath artifacts/obj/Infrastructure
 ```
 
-## Prerequisites
+The design-time factory reads `DAYPAY_MIGRATION_CONNECTION`. Do not run the legacy template initializer: it deletes data. The DayPay Web startup does not call it.
 
-- The [.NET SDK](https://dotnet.microsoft.com/download) for `net10.0` (`global.json` sets the minimum version)
-- [Node.js](https://nodejs.org/) (LTS), if the solution includes an Angular or React client
-- [Docker Desktop](https://www.docker.com/products/docker-desktop/) or [Podman](https://podman.io/), if the solution uses SQL Server or PostgreSQL. Aspire runs the database in a container, for local development and the functional tests.
-- The [Aspire CLI](https://aspire.dev/get-started/install-cli/) (recommended)
+## Routes and security
 
-Alternatively, open the solution in the included [Dev Container](#dev-container), which has everything installed.
+- `/api/auth/login|me|change-password|logout|logout-all`: JWT User 30 days, Admin 12 hours, temporary-password session 15 minutes. Every protected handler checks signature, issuer, audience, role, account status and token_version against DB. Logout on this device is client-side token/cache deletion; logout-all invalidates server tokens.
+- `/api/periods`: one Open period per User, attendance PUT/DELETE, server totals, close with expectedVersion, cancel only empty Open period, immutable Closed history. User ownership comes from the validated token; Admin cannot write periods.
+- `/api/admin`: Admin-only account creation, listing, approval, lock/unlock, reset, dashboard, read-only period views and append-only audit. Temporary passwords appear only in create/reset responses. All account writes and their audit record share a transaction.
+- `/api/auth/facebook/start|callback|complete` and Admin unlink: implemented but `Facebook__Enabled=false` by default. To enable, configure `Facebook__AppId`, `Facebook__AppSecret`, `Facebook__CallbackUrl`, `Facebook__ClientCompleteUrl` and exact `Facebook__AllowedClientRedirects__0`, then test with Meta before release. HTTPS URLs are required. OAuth state and completion codes are one-time and in-memory; a restart requires a new login. Graph API version is configurable with `Facebook__GraphVersion`.
 
-## Build
+The CORS allowlist is empty until configured. OpenAPI/Scalar are exposed only in Development. API dates are `YYYY-MM-DD` in Asia/Ho_Chi_Minh; money is integral VND.
 
-Run `dotnet build` to build the solution.
+## Build and tests
 
-## Run
-
-To run the application:
-
-Using the [Aspire CLI](https://aspire.dev/get-started/install-cli/) (recommended):
-
-```bash
-aspire run
+```powershell
+dotnet build src/Web/Web.csproj
+dotnet build src/DbMaintenance/DayPay.Backup.csproj
 ```
 
-Or using the .NET CLI:
+`tests/backend_smoke.py` exercises auth, rate limits, roles, 21 attendance days spanning months, idempotency/concurrency, close/cancel, Admin/audit and logout-all against an isolated local PostgreSQL server at `127.0.0.1:55432`. It expects a trust-authenticated local test cluster with role `daypay_test`; it creates and drops its own uniquely named database. Set `DAYPAY_TEST_PG_BIN` if PostgreSQL CLI tools are not at the Windows default path. This test uses generated ephemeral credentials and never writes them to Git. Live Facebook tests require a configured Meta app and remain a release gate.
 
-```bash
-dotnet run --project ./src/AppHost
-```
+## Encrypted backup
 
-The Aspire dashboard will open automatically, showing the application URLs and logs.
+`src/DbMaintenance` runs `pg_dump` and encrypts each streamed chunk with AES-256-GCM before writing a `.dpb` file. It retains the newest 14 files in its configured directory. Set `PGHOST`, `PGPORT`, `PGUSER`, `PGDATABASE` and a secure PostgreSQL authentication source, plus `DAYPAY_BACKUP_KEY` (base64 32-byte key) and `DAYPAY_BACKUP_DIRECTORY`. Run `dotnet run --project src/DbMaintenance -- backup` from a daily private scheduler. Keep the encryption key outside Git and separate from the backups.
 
-## Code Styles & Formatting
-
-The template includes [EditorConfig](https://editorconfig.org/) support to help maintain consistent coding styles for multiple developers working on the same project across various editors and IDEs. The **.editorconfig** file defines the coding styles applicable to this solution.
-
-## Code Scaffolding
-
-The template includes support to scaffold new commands and queries.
-
-Start in the `./src/Application/` folder.
-
-Create a new command:
-
-```
-dotnet new ca-usecase --name CreateTodoList --feature-name TodoLists --usecase-type command --return-type int
-```
-
-Create a new query:
-
-```
-dotnet new ca-usecase -n GetTodos -fn TodoLists -ut query -rt TodosVm
-```
-
-If you encounter the error *"No templates or subcommands found matching: 'ca-usecase'."*, install the template and try again:
-
-```bash
-dotnet new install Clean.Architecture.Solution.Template::11.0.0
-```
-
-## Test
-
-The solution contains unit, integration, and functional tests.
-
-To run the tests:
-```bash
-dotnet test
-```
-
-## Dev Container
-
-The `.devcontainer` folder configures a [Dev Container](https://containers.dev/) with the .NET SDK, the Aspire CLI, Docker and (for Angular or React solutions) Node.js. In VS Code, install the Dev Containers extension and select **Reopen in Container**, or open the repository in GitHub Codespaces. See [.devcontainer/README.md](.devcontainer/README.md) for details, including the certificate warning you may see in your browser.
-
-## Deploy
-
-To deploy the solution to Azure, see the [deployment guide](https://cleanarchitecture.jasontaylor.dev/docs/getting-started/deployment/).
-
-## Architectural Decisions
-
-Key design decisions are documented as [Architecture Decision Records](docs/decisions/).
-
-## Help
-To learn more about the template go to the [project website](https://cleanarchitecture.jasontaylor.dev). Here you can find additional guidance, request new features, report a bug, and discuss the template with other users.
+To test recovery, create an empty database whose name ends `_restore_test`, set `DAYPAY_RESTORE_TEST_DB` to that name, then run `dotnet run --project src/DbMaintenance -- restore-test <encrypted-file>`. The restore command refuses a target that does not end `_restore_test` or equals `PGDATABASE`. Verify the restored business data; repeat before release and quarterly. Choosing a private storage destination and enabling a daily scheduler remain deployment tasks.

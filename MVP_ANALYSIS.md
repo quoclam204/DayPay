@@ -1,6 +1,6 @@
-# DayPay MVP — phân tích và lộ trình để duyệt
+﻿# DayPay MVP — phân tích và lộ trình để duyệt
 
-**Trạng thái:** Đề xuất, chưa xác nhận. **Nguồn chính:** `DayPay_SRS_v1_2.pdf` (21 trang, v1.2). **Quy tắc:** `AGENTS.md`, hai AGENTS theo thư mục, `SPEC_KIT.md`, `.specify/memory/constitution.md`. Đây là bước phân tích trước khi dùng `$speckit-specify` cho từng lát chức năng; không phải đặc tả tính năng hay xác nhận SRS mục 1.5.
+**Trạng thái:** Lộ trình đề xuất; chủ dự án đã xác nhận toàn bộ giả định SRS §1.5 cho backend, các quyết định triển khai khác vẫn cần kiểm chứng. **Nguồn chính:** `DayPay_SRS_v1_2.pdf` (21 trang, v1.2). **Quy tắc:** `AGENTS.md`, hai AGENTS theo thư mục, `SPEC_KIT.md`, `.specify/memory/constitution.md`. Đây là bước phân tích trước khi dùng `$speckit-specify` cho từng lát chức năng; không phải đặc tả tính năng hay xác nhận SRS mục 1.5.
 
 ## 1. Mục tiêu, vai trò và phạm vi
 

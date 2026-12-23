@@ -1,0 +1,11 @@
+.git
+.agents
+.devcontainer
+artifacts
+**/bin
+**/obj
+.tmp-*
+tests
+docs
+*.md
+*.http
