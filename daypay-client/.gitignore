@@ -1,0 +1,8 @@
+node_modules/
+.expo/
+dist/
+web-build/
+tests/.web-smoke-dist/
+.env
+.env.*.local
+*.log

@@ -1,0 +1,13 @@
+{
+  "expo": {
+    "name": "DayPay",
+    "slug": "daypay",
+    "scheme": "daypay",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "plugins": ["expo-router", "expo-secure-store"],
+    "web": { "bundler": "metro", "name": "DayPay", "shortName": "DayPay", "themeColor": "#153927", "backgroundColor": "#f5f6f1", "display": "standalone" },
+    "experiments": { "typedRoutes": true }
+  }
+}

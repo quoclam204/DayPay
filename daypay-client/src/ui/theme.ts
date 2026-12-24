@@ -1,0 +1,1 @@
+export const colors = { ink: '#153927', muted: '#607468', green: '#176c43', pale: '#e6f2e8', paper: '#ffffff', canvas: '#f5f6f1', border: '#d8e0d7', danger: '#a12930', dangerPale: '#fff0ef', gold: '#a16b11' };
